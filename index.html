@@ -50,13 +50,14 @@ main{padding:14px 12px 40px;max-width:640px;margin:0 auto}
 const CATS=["Education","Work & Career","Health","Technology","Environment","Society & Social Issues","Family & Relationships","Media & Communication","Business & Economy","Culture & Traditions","Travel & Tourism","Food & Nutrition","Urbanization & Housing","Crime & Law","Government & Public Administration","Global Issues & Development","Emotions & Personality","Psychology & Well-being","Sports & Leisure","Entertainment & the Arts","Consumerism & Lifestyle","Science & Innovation","Space & Astronomy","Transport & Infrastructure"];
 const COLORS=["#4f8cff","#f5a623","#e5484d","#7f77dd","#2fbf71","#d4537e","#e8590c","#1d9e75","#ba7517","#a855f7","#14b8a6","#f97316","#ec4899","#6366f1","#84cc16","#0ea5e9","#f43f5e","#8b5cf6","#22c55e","#eab308","#06b6d4","#d946ef","#3b82f6","#fb7185"];
 const WORDS=10;
-const KEY="vocab-plan-v2";
-const start=new Date(2026,11,18);
+const KEY="vocab-plan-v3";
+const start=new Date(2026,11,20);
 const today=new Date();today.setHours(0,0,0,0);
 const todayIdx=Math.round((today-start)/86400000);
-let total=Math.max(50,todayIdx+1);
+let total=Math.max(61,todayIdx+1);
 let set=new Set();
 try{set=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"))}catch(e){}
+try{if(localStorage.getItem(KEY)===null){const o=JSON.parse(localStorage.getItem("vocab-plan-v2")||"[]");set=new Set(o.map(i=>i-2).filter(i=>i>=0));localStorage.setItem(KEY,JSON.stringify([...set]))}}catch(e){}
 const list=document.getElementById("list");
 function save(){try{localStorage.setItem(KEY,JSON.stringify([...set]))}catch(e){}}
 function fmt(d){return d.toLocaleDateString("ar",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
